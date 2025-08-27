@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Book now</title>
+
+    <!-- Mews Booking Engine loader (must be in <head>) -->
+    <script src="https://api.mews.com/distributor/distributor.min.js"></script>
+
+    <style>
+      :root { --gap: 1.25rem; }
+      html, body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 6rem 1rem; text-align: center; }
+      .cta { font-size: 1.15rem; padding: 0.9rem 1.4rem; border-radius: 999px; border: 0; cursor: pointer; }
+      .cta-primary { background: black; color: white; }
+      .pairs { display: none; margin-top: 2rem; text-align: left; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+      .card { border: 1px solid #e6e6e6; border-radius: 16px; padding: 1rem; }
+      .card h2 { font-size: 1.1rem; margin: 0 0 .25rem 0; }
+      .card p { margin: 0 0 1rem 0; color: #444; }
+      .btn { padding: .75rem 1rem; border-radius: 10px; border: 1px solid #ddd; background: #f7f7f7; cursor: pointer; }
+      .muted { color: #666; font-size: .9rem; margin-top: .75rem; }
+      @media (max-width: 720px) {
+        .grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>Book now</h1>
+      <p class="muted">Choose your property below. Each button opens its booking engine.</p>
+
+      <!-- Single primary CTA -->
+      <button id="reveal" class="cta cta-primary">Book now</button>
+
+      <!-- Two-column section revealed by the CTA -->
+      <section id="pairs" class="pairs">
+        <div class="grid">
+          <article class="card">
+            <h2>Property A</h2>
+            <p>Demo configuration: <code>6feda065-62b7-4276-b192-b26d00d2ce98</code></p>
+            <!-- This button is wired to the LEFT widget instance via openElements -->
+            <button class="btn open-left">Open booking widget</button>
+          </article>
+
+          <article class="card">
+            <h2>Property B</h2>
+            <p>Demo configuration: <code>99a4d7f1-9800-48aa-a950-ae9a014ef5c4</code></p>
+            <!-- This button is wired to the RIGHT widget instance via openElements -->
+            <button class="btn open-right">Open booking widget</button>
+          </article>
+        </div>
+
+        <p class="muted">
+          Note: Each booking widget opens in an overlay. Open/complete one at a time.
+        </p>
+      </section>
+    </main>
+
+    <!-- Initialise TWO widget instances, each bound to its own button selector -->
+    <script>
+      // Reveal the two-column section when the primary CTA is clicked
+      document.getElementById('reveal').addEventListener('click', function () {
+        const section = document.getElementById('pairs');
+        section.style.display = 'block';
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // Instance for Property A (left)
+      Mews.Distributor(
+        {
+          configurationIds: ['6feda065-62b7-4276-b192-b26d00d2ce98'],
+          openElements: '.open-left'
+        },
+        function (apiLeft) {
+          // You can control this instance here if needed, e.g. set dates:
+          // apiLeft.setStartDate(new Date());
+        },
+        { dataBaseUrl: 'https://api.mews-demo.com' } // demo environment
+      );
+
+      // Instance for Property B (right)
+      Mews.Distributor(
+        {
+          configurationIds: ['99a4d7f1-9800-48aa-a950-ae9a014ef5c4'],
+          openElements: '.open-right'
+        },
+        function (apiRight) {
+          // e.g. apiRight.setLanguageCode('en-GB');
+        },
+        { dataBaseUrl: 'https://api.mews-demo.com' } // demo environment
+      );
+    </script>
+  </body>
+</html>
